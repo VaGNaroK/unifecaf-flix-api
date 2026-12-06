@@ -1,7 +1,7 @@
 /********************************************************************
  * Camada CONTROLLER - Regras de negocio dos endpoints de filmes.
  *
- * Cada funcao valida as entradas antes de acionar a camada DAO e
+ * Cada funcão valida as entradas antes de acionar a camada DAO e
  * devolve um objeto padronizado com status_code, mensagem e dados.
  * Os codigos HTTP e as mensagens vem do modulo config.js.
  ********************************************************************/
