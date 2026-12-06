@@ -31,6 +31,7 @@ unifecaf-flix-api/
 ├── app.js
 ├── script.sql
 ├── .env
+├── .env.example
 ├── .gitignore
 ├── package.json
 └── README.md
@@ -47,9 +48,9 @@ Responsabilidade de cada camada:
 
 ## Pre-requisitos
 
-- Node.js 18 ou superior
+- Node.js 20.6 ou superior (para suporte nativo a `--env-file=.env`)
 - MySQL 8 em execucao em `localhost:3306`
-- Usuario `root` com senha `root` (ou ajuste o `.env` conforme o seu ambiente)
+- Usuario MySQL com permissao no banco `db_unifecaf_flix` e autenticacao por senha
 
 ## Instalacão
 
@@ -66,23 +67,36 @@ insere 8 filmes para testes.
 
 Execute o script com o cliente MySQL:
 
-```
+```bash
 mysql -u root -p < script.sql
 ```
+
+> **Linux (Ubuntu/Debian):** caso o usuario `root` do MySQL utilize autenticacao via `auth_socket`, execute com `sudo` e crie um usuario com senha para a API:
+>
+> ```bash
+> sudo mysql < script.sql
+> sudo mysql -e "CREATE USER IF NOT EXISTS 'unifecaf'@'localhost' IDENTIFIED BY 'unifecaf123'; GRANT ALL PRIVILEGES ON db_unifecaf_flix.* TO 'unifecaf'@'localhost'; FLUSH PRIVILEGES;"
+> ```
 
 Ou, caso o banco já exista e você queira recriá-lo, o proprio script executa
 `DROP TABLE IF EXISTS tbl_filme` antes de recriar a estrutura.
 
 ## Variaveis de ambiente
 
-O arquivo `.env` na raiz define a conexao e a porta do servidor:
+Copie o arquivo de exemplo `.env.example` para `.env` na raiz do projeto:
 
+```bash
+cp .env.example .env
 ```
-DATABASE_URL="mysql://root:root@localhost:3306/db_unifecaf_flix"
+
+Edite o `.env` com as credenciais do seu MySQL e a porta do servidor:
+
+```env
+DATABASE_URL="mysql://unifecaf:unifecaf123@localhost:3306/db_unifecaf_flix"
 PORT=8080
 ```
 
-As variaveis do `.env` são carregadas automaticamente pelo Prisma Client.
+> **Nota:** a CLI do Prisma (`npx prisma ...`) carrega o `.env` automaticamente, mas em execucao (`node`) e necessario passar `--env-file=.env` para que o Node.js leia as variaveis de ambiente.
 
 ## Comandos do Prisma
 
@@ -106,11 +120,13 @@ npx prisma studio
 
 ## Execucão
 
-Inicie a API:
+Inicie a API carregando o arquivo `.env`:
 
+```bash
+node --env-file=.env app.js
 ```
-npm start
-```
+
+*(Caso as variaveis `DATABASE_URL` e `PORT` já estejam exportadas no ambiente, você também pode usar `npm start`.)*
 
 O servidor sobe na porta definida em `PORT` (padrao `8080`). A saida esperada e:
 
