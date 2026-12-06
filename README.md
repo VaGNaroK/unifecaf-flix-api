@@ -41,8 +41,8 @@ Responsabilidade de cada camada:
 - `src/modulo/config.js`: mensagens padronizadas e codigos de status HTTP.
 - `src/model/DAO/filme.js`: acesso ao banco via Prisma Client com queries
   parametrizadas (`$queryRaw`).
-- `src/controller/controllerFilme.js`: validacao de entradas e regras de negocio.
-- `src/routes/filmeRoutes.js`: definicao dos endpoints REST.
+- `src/controller/controllerFilme.js`: validacão de entradas e regras de negocio.
+- `src/routes/filmeRoutes.js`: definicão dos endpoints REST.
 - `app.js`: inicializacao do servidor Express.
 
 ## Pre-requisitos
@@ -53,7 +53,7 @@ Responsabilidade de cada camada:
 
 ## Instalacao
 
-Instale as dependencias do projeto:
+Instale as dependências do projeto:
 
 ```
 npm install
@@ -70,7 +70,7 @@ Execute o script com o cliente MySQL:
 mysql -u root -p < script.sql
 ```
 
-Ou, caso o banco ja exista e voce queira recria-lo, o proprio script executa
+Ou, caso o banco já exista e você queira recriá-lo, o proprio script executa
 `DROP TABLE IF EXISTS tbl_filme` antes de recriar a estrutura.
 
 ## Variaveis de ambiente
@@ -82,7 +82,7 @@ DATABASE_URL="mysql://root:root@localhost:3306/db_unifecaf_flix"
 PORT=8080
 ```
 
-As variaveis do `.env` sao carregadas automaticamente pelo Prisma Client.
+As variaveis do `.env` são carregadas automaticamente pelo Prisma Client.
 
 ## Comandos do Prisma
 
@@ -154,7 +154,7 @@ Resposta de sucesso (200):
 }
 ```
 
-Retorna 404 quando nao ha filmes cadastrados e 500 em falha de banco.
+Retorna 404 quando não ha filmes cadastrados e 500 em falha de banco.
 
 ### 2. Buscar filme por ID
 
@@ -189,8 +189,8 @@ Resposta de sucesso (200):
 
 Erros:
 
-- 400 quando o `id` e vazio, indefinido ou nao numerico.
-- 404 quando o `id` nao corresponde a nenhum filme.
+- 400 quando o `id` e vazio, indefinido ou não numérico.
+- 404 quando o `id` não corresponde a nenhum filme.
 - 500 em falha de banco.
 
 ### 3. Filtrar filmes por nome ou sinopse
@@ -229,7 +229,7 @@ Resposta de sucesso (200):
 
 Erros:
 
-- 400 quando o termo `nome` nao e informado ou esta vazio.
+- 400 quando o termo `nome` não e informado ou esta vazio.
 - 404 quando nenhum filme corresponde ao termo.
 - 500 em falha de banco.
 
