@@ -1,7 +1,7 @@
 # UniFECAF Flix API
 
 API REST para consulta de filmes, utilizando tecnologia Node.js com Express e Prisma ORM
-sobre banco de dados MySQL. A aplicacao segue o padrao arquitetural MVC (Model,
+sobre banco de dados MySQL. A aplicacão segue o padrão arquitetural MVC (Model,
 View, Controller), separando acesso a dados, regras de negocio e rotas.
 
 ## Tecnologias
@@ -51,7 +51,7 @@ Responsabilidade de cada camada:
 - MySQL 8 em execucao em `localhost:3306`
 - Usuario `root` com senha `root` (ou ajuste o `.env` conforme o seu ambiente)
 
-## Instalacao
+## Instalacão
 
 Instale as dependências do projeto:
 
@@ -104,7 +104,7 @@ Inspecionar o banco pelo Prisma Studio (opcional):
 npx prisma studio
 ```
 
-## Execucao
+## Execucão
 
 Inicie a API:
 
